@@ -1,1 +1,80 @@
+<!DOCTYPE html>
 
+<html>
+   
+<head>
+
+<img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true">
+
+<img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true">
+
+
+  
+</head>
+
+<style>
+
+
+  body {
+          animation-name: colorDeFondo;
+         animation-duration: 5s;
+      }
+      
+  .Casas {
+  
+  width: 10%;
+  height: 10%;
+  
+  }
+
+</style>
+
+<script>
+
+    const opcion = [
+        
+            { color: "#0b1e07" },
+            { color: "#0b1e07" },
+            { color: "#0b1e07" },
+            { color: "#0b1e07" },
+            { color: "#0b1e07" },
+            { color: "#5c7233" },
+            { color: "#5c7233" },
+            { color: "#5c7233" },
+            { color: "#5d8f4e" },
+            { color: "#5d8f4e" },
+            { color: "#5d8f4e" },
+            { color: "#88ff6f" },
+            { color: "#88ff6f" },
+            { color: "#88ff6f" },
+            { color: "#88ff6f" },
+            { color: "#88ff6f" },
+            { color: "#88ff6f" },
+            { color: "#5d8f4e" },
+            { color: "#5d8f4e" },
+            { color: "#5c7233" },
+            { color: "#0b1e07" },
+            { color: "#0b1e07" },
+            { color: "#0b1e07" },
+            { color: "#0b1e07" },
+            
+                    ]
+
+       function actualizarColor() {
+            
+            const ahoraColor = new Date();
+            const hora = ahoraColor.getHours();
+
+            const cambio = Math.floor(hora / 1);
+
+            const seleccion = opcion[cambio];
+
+            document.body.style.backgroundColor = seleccion.color;
+            
+        }
+
+        actualizarColor();
+
+        setInterval(actualizarColor, 10000);
+
+</script>
