@@ -231,6 +231,22 @@ const opcion = [
 const noEntiende = [
   "No entiendo lo que dices", "No puedo entenderlo"
   ];
+
+
+
+
+
+
+  function arreglarTexto(text) {
+    return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  }
+               
     
 
 </script>
