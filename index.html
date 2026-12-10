@@ -31,9 +31,9 @@
 
 <script>
 
-    const opcion = [
-        
-            { color: "#0b1e07" },
+const opcion = [
+
+   { color: "#0b1e07" },
             { color: "#0b1e07" },
             { color: "#0b1e07" },
             { color: "#0b1e07" },
@@ -60,21 +60,22 @@
             
                     ]
 
-       function actualizarColor() {
-            
-            const ahoraColor = new Date();
-            const hora = ahoraColor.getHours();
+   function actualizarColor() {
 
-            const cambio = Math.floor(hora / 1);
+      const ahoraColor = new Date();
+      const hora = ahoraColor.getHours();
 
-            const seleccion = opcion[cambio];
+      const cambio = Math.floor(hora / 1);
 
-            document.body.style.backgroundColor = seleccion.color;
-            
-        }
+      const seleccion = opcion[cambio];
 
-        actualizarColor();
+      document.body.style.backgroundColor = seleccion.color;
 
-        setInterval(actualizarColor, 10000);
+   }
+
+   actualizarColor();
+
+   setInterval(actualizarColor, 10000);
+    
 
 </script>
