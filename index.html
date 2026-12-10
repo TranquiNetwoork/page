@@ -1,16 +1,8 @@
 <!DOCTYPE html>
 
 <html>
-   
+
 <head>
-
-<img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true">
-
-<img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true">
-
-
-  
-</head>
 
 <style>
 
@@ -21,19 +13,51 @@
       }
       
   .Casas {
-  
+  display: block;
+  margin: 0 auto;
   width: 10%;
   height: 10%;
   
   }
 
+ #SAM {
+    
+  display: none;
+  margin: 0 auto;
+  width: 45%;
+  height: 45%;
+  
+  }
+
 </style>
+
+<img class="Casas" onclick="CasaDeSAM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true">
+<img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true">
+
+<img class="Sprites" id="SAM" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true">
+
+
+  
+</head>
 
 <script>
 
+function CasaDeSAM() {
+
+   const entrarEstructura = document.querySelectorAll(".Casas");
+      for (let i = 0; i < entrarEstructura.length; i++) {
+         entrarEstructura[i].style.display = "none";
+      }
+      
+   document.getElementById("SAM").style.display = "block";
+      
+      }
+ 
+
+
 const opcion = [
 
-   { color: "#0b1e07" },
+            { color: "#0b1e07" },
             { color: "#0b1e07" },
             { color: "#0b1e07" },
             { color: "#0b1e07" },
