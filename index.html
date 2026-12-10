@@ -128,7 +128,7 @@ align-self: flex-start;
   
   <div id="MensajesChat" class="MensajesChat">  </div>
   
-  <form id="UsuarioEscribir" class="AreaParaEscribir">
+  <form id="UsuarioForm" class="AreaParaEscribir">
       <input
         id="UsuarioEscribir"
         type="text"
@@ -205,7 +205,32 @@ const opcion = [
 
   
 
-  const MensajesChat = document.getElementBydId
+  const MensajesChat = document.getElementBydId("MensajesChat");
+  const UsuarioForm = document.getElementBydId("UsuarioForm");
+  const UsuarioEscribir = document.getElementBydId("UsuarioEscribir");
+
+  const Interaccion = [
+    {
+      nombre: "saludo",
+      palabrasClave: ["hola" "buenas", "hey", "saludos", "que tal", "como estas", "holi"],
+        responses: [
+          "¡Hola! Soy SAM, y es un placer tenerte acá. Podemos hablar de cualquier cosa.", "hola"
+        ]
+    },
+    
+    {
+       nombre: "despedida",
+      palabrasClave: ["adios"],
+        responses: [
+          "Bueno, adios", "Hasta luego"
+        ]
+    }
+    
+    ];
+
+const noEntiende = [
+  "No entiendo lo que dices", "No puedo entenderlo"
+  ];
     
 
 </script>
