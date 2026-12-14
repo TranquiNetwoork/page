@@ -317,8 +317,66 @@ const noEntiende = [
             }
           }
         } else {
-               
+
+          // Frase corta: compara contra la oracion completa
+
+      const FraseAprobada = Math.max(1, MaximoPalabrasAprobadas(cleanKw.replace(/\s+/g, "")));
+      const dist = levenshtein(LimpiarInput, cleanKw);
+          if (dist <= FraseAprobada && dist MejorScore) {
+             MejorScore = dist;
+              MejorMatch = intent;
+            }
+          }
+      }
+    }
+
+    if (MejorMatch) {
+      return pickResponse(MejorMatch.responses);
+    }
+
+    return pickResponse(fallbackResponses);
+  }
+
+  function pickResponse(list) {
+    const Elegido = list[Math.floor(Math.random() * list.length)];
+    return typeof Elegido === "function" ? Elegido() : Elegido;
+  }
+
+  function appendMessage(text, sender) {
+    const msg = document.createElement("div");
+    msg.className = `message ${sender}`;
+
+    const Tiempo = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      msg.innerHTML = `${escapeHtml(text)}<span class="meta">${time}</span>`;
+
     
+    chatMessages.appendChild(msg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      appendMessage(text, "user");
+      userInput.value = "";
+
+      const reply = getBotReply(text);
+      setTimeout(() => appendMessage(reply, "bot"), 160);
+    });
+
+    // Mensaje inicial
+    appendMessage("¡Hola! Escríbeme algo (incluso con algún error de tipeo) y veamos si lo reconozco.", "bot");
 
 </script>
 </body>
