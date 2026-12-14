@@ -1,39 +1,41 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="es">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAM Chatbot</title>
+  <style>
+    :root {
+      --border: rgba(255, 255, 255, 0.35);
+    }
 
-<style>
-
-
-  body {
+    body {
       animation-name: colorDeFondo;
       animation-duration: 5s;
       place-items: center;
       padding: 10px;
-      }
+      margin: 0;
+      font-family: sans-serif;
+    }
 
-  .Casas {
-  display: block;
-  margin: 0 auto;
-  width: 10%;
-  height: 10%;
-  
-  }
+    .Casas {
+      display: block;
+      margin: 10px auto;
+      width: 10%;
+      height: 10%;
+      cursor: pointer;
+    }
 
- #SAM {
-    
-  display: none;
-  margin: 0 auto;
-  width: 45%;
-  height: 45%;
-  
-  }
+    #SAM {
+      display: none;
+      margin: 10px auto;
+      width: 45%;
+      height: 45%;
+    }
 
-  .ContenedorChat {
-    width: 100%;
-      max-width: 100%;
+    .ContenedorChat {
+      width: 100%;
+      max-width: 800px;
       height: 100%;
       max-height: 90vh;
       background: #b184fa;
@@ -42,65 +44,76 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-  }
-
-  .MensajesChat {
-    flex: 1;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .Mensaje {
- max-width: 80%;
-padding: 10px 14px;
-border-radius: 14px;
-font-size: 20px;
-animation: Enviar 0.20s ease-out;
     }
 
-  .Mensaje.SAM {
-align-self: flex-start;
-      background-color: #b184fa;
+    .MensajesChat {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .Mensaje {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 20px;
+      animation: Enviar 0.20s ease-out;
+    }
+
+    .Mensaje.SAM {
+      align-self: flex-start;
+      background-color: #9b67f5;
+      color: white;
       border-bottom-left-radius: 4px;
     }
 
-  .Mensaje.Usuario {
-  align-self: flex-end;
+    .Mensaje.Usuario {
+      align-self: flex-end;
       background-color: white;
+      color: #111;
       border-bottom-right-radius: 4px;
     }
 
-.AreaParaEscribir {
-   display: flex;
+    .AreaParaEscribir {
+      display: flex;
       padding: 14px;
       background: #b184fa;
+      gap: 8px;
     }
 
-  #UsuarioEscribir {
-    flex: 1;
+    #UsuarioEscribir {
+      flex: 1;
       padding: 11px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #b184fa;
-      color: white ;
+      background: #9b67f5;
+      color: white;
       font-size: 15px;
       outline: none;
     }
 
-  #BotonEnviar {
-    
-    padding: 11px 18px;
+    #UsuarioEscribir::placeholder {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    #BotonEnviar {
+      padding: 11px 18px;
       border-radius: 10px;
       border: none;
-      background: #b184fa;
+      background: #6c35de;
       color: white;
       cursor: pointer;
       transition: opacity 0.15s ease;
     }
 
-  @keyframes Enviar {
+    #BotonEnviar:hover {
+      opacity: 0.9;
+    }
+
+    @keyframes Enviar {
       from {
         opacity: 0;
         transform: translateY(4px);
@@ -110,274 +123,214 @@ align-self: flex-start;
         transform: translateY(0);
       }
     }
-  
-
-</style>
-
-
-
-<img class="Casas" onclick="CasaDeSAM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true">
-<img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true">
-
-<img class="Sprites" id="SAM" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true">
-
+  </style>
+</head>
 <body>
+  <img class="Casas" onclick="CasaDeSAM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true" alt="Casa de SAM" />
+  <img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
+
+  <img class="Sprites" id="SAM" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
 
   <div class="ContenedorChat">
-  </div>
-  
-  <div id="MensajesChat" class="MensajesChat">  </div>
-  
-  <form id="UsuarioForm" class="AreaParaEscribir">
+    <div id="MensajesChat" class="MensajesChat"></div>
+
+    <form id="UsuarioForm" class="AreaParaEscribir">
       <input
         id="UsuarioEscribir"
         type="text"
         placeholder="Escribe algo"
-        />
-    <button id="BotonEnviar" type="submit">Enviar</button>
-      </form>
-      </div>
+      />
+      <button id="BotonEnviar" type="submit">Enviar</button>
+    </form>
+  </div>
 
-
-  
-</head>
-
-<script>
-
-function CasaDeSAM() {
-
-   const entrarEstructura = document.querySelectorAll(".Casas");
+  <script>
+    function CasaDeSAM() {
+      const entrarEstructura = document.querySelectorAll(".Casas");
       for (let i = 0; i < entrarEstructura.length; i++) {
-         entrarEstructura[i].style.display = "none";
+        entrarEstructura[i].style.display = "none";
       }
-      
-   document.getElementById("SAM").style.display = "block";
-      
-      }
- 
-
-
-const opcion = [
-
-            { color: "#0b1e07" },
-            { color: "#0b1e07" },
-            { color: "#0b1e07" },
-            { color: "#0b1e07" },
-            { color: "#0b1e07" },
-            { color: "#5c7233" },
-            { color: "#5c7233" },
-            { color: "#5c7233" },
-            { color: "#5d8f4e" },
-            { color: "#5d8f4e" },
-            { color: "#5d8f4e" },
-            { color: "#88ff6f" },
-            { color: "#88ff6f" },
-            { color: "#88ff6f" },
-            { color: "#88ff6f" },
-            { color: "#88ff6f" },
-            { color: "#88ff6f" },
-            { color: "#5d8f4e" },
-            { color: "#5d8f4e" },
-            { color: "#5c7233" },
-            { color: "#0b1e07" },
-            { color: "#0b1e07" },
-            { color: "#0b1e07" },
-            { color: "#0b1e07" },
-            
-                    ]
-
-   function actualizarColor() {
-
-      const ahoraColor = new Date();
-      const hora = ahoraColor.getHours();
-
-      const cambio = Math.floor(hora / 1);
-
-      const seleccion = opcion[cambio];
-
-      document.body.style.backgroundColor = seleccion.color;
-
-   }
-
-   actualizarColor();
-   setInterval(actualizarColor, 10000);
-
-
-  
-
-  const MensajesChat = document.getElementBydId("MensajesChat");
-  const UsuarioForm = document.getElementBydId("UsuarioForm");
-  const UsuarioEscribir = document.getElementBydId("UsuarioEscribir");
-
-  const Interaccion = [
-    {
-      nombre: "saludo",
-      palabrasClave: ["hola" "buenas", "hey", "saludos", "que tal", "como estas", "holi"],
-        responses: [
-          "¡Hola! Soy SAM, y es un placer tenerte acá. Podemos hablar de cualquier cosa.", "hola"
-        ]
-    },
-    
-    {
-       nombre: "despedida",
-      palabrasClave: ["adios"],
-        responses: [
-          "Bueno, adios", "Hasta luego"
-        ]
+      document.getElementById("SAM").style.display = "block";
     }
-    
+
+    const opcion = [
+      { color: "#0b1e07" },
+      { color: "#0b1e07" },
+      { color: "#0b1e07" },
+      { color: "#0b1e07" },
+      { color: "#0b1e07" },
+      { color: "#5c7233" },
+      { color: "#5c7233" },
+      { color: "#5c7233" },
+      { color: "#5d8f4e" },
+      { color: "#5d8f4e" },
+      { color: "#5d8f4e" },
+      { color: "#88ff6f" },
+      { color: "#88ff6f" },
+      { color: "#88ff6f" },
+      { color: "#88ff6f" },
+      { color: "#88ff6f" },
+      { color: "#88ff6f" },
+      { color: "#5d8f4e" },
+      { color: "#5d8f4e" },
+      { color: "#5c7233" },
+      { color: "#0b1e07" },
+      { color: "#0b1e07" },
+      { color: "#0b1e07" },
+      { color: "#0b1e07" }
     ];
 
-const noEntiende = [
-  "No entiendo lo que dices", "No puedo entenderlo"
-  ];
-
-
-
-
-
-
-  function arreglarTexto(text) {
-    return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300\u036f]/g, "")
-    .replace(/[^a-z0-9\s]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  }
-
-
-
-
-
-// Esto es la distancia de Levenshtein
-  
-  function levenshtein(a, b) {
-    const m = a.lenght;
-    const n = b.lenght;
-    const dp = Array.from;({ length: m + 1 }, () => Array(n + 1).fill(0));
-    
-    for (let i = 0; i <= m; i++) dp[i][0] = i;
-    for (let j = 0; j <= n; j++) dp[0][j] = j;
-
-    for (let i = 1; i <= m; i++) {
-      for (let j = 1; j <= n; j++) {
-        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-        dp[i][j] = Math.min(
-          dp[i - 1][j] + 1, // eliminacion
-          dp[i][j - 1] + 1, // insercion
-          dp[i - 1][j - 1] + cost // sustitucion
-);
-      }
-    }
-    return dp[m][n]
-
-  }
-
-  //Maximo de errores permitidos segun la longitud de palabra
-  function MaximoDeErrores(word) {
-    if (word.length <= 2) return 0;
-    if (word.length <= 4) return 1;
-    return 2;
-  }
-
-  function BotEquivocado(rawInput) {
-    const LimpiarInput = ArreglarTexto(rawInput);
-    if (!LimpiarInput) {
-      return "No escribí nada...";
+    function actualizarColor() {
+      const ahoraColor = new Date();
+      const hora = ahoraColor.getHours();
+      const cambio = Math.floor(hora / 1) % opcion.length;
+      const seleccion = opcion[cambio];
+      document.body.style.backgroundColor = seleccion.color;
     }
 
-    const PalabrasInput = LimpiarInput.split(" ");
-    let MejorMatch = null;
-    let MejorScore = Infinity;
+    actualizarColor();
+    setInterval(actualizarColor, 10000);
 
-    for (const of intents) {
-      for (const kw of intent.keywords) {
-        const cleanKw = ArreglarText(kw);
+    const MensajesChat = document.getElementById("MensajesChat");
+    const UsuarioForm = document.getElementById("UsuarioForm");
+    const UsuarioEscribir = document.getElementById("UsuarioEscribir");
 
-        
-// 1 Coincidencia directa de frase o palabra
-      if (LimpiarInput === cleanKw || LimpiarInput.includes(cleanKw)) {
-        return pickResponse(intent.responses);
+    const Interaccion = [
+      {
+        nombre: "saludo",
+        palabrasClave: ["hola", "buenas", "hey", "saludos", "que tal", "como estas", "holi"],
+        responses: [
+          "¡Hola! Soy SAM, y es un placer tenerte acá. Podemos hablar de cualquier cosa.",
+          "hola"
+        ]
+      },
+      {
+        nombre: "despedida",
+        palabrasClave: ["adios"],
+        responses: [
+          "Bueno, adios",
+          "Hasta luego"
+        ]
+      }
+    ];
+
+    const noEntiende = [
+      "No entiendo lo que dices",
+      "No puedo entenderlo"
+    ];
+
+    function arreglarTexto(text) {
+      return text
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    function MaximoDeErrores(word) {
+      if (word.length <= 2) return 0;
+      if (word.length <= 4) return 1;
+      return 2;
+    }
+
+    function getBotReply(rawInput) {
+      const LimpiarInput = arreglarTexto(rawInput);
+      if (!LimpiarInput) {
+        return "No escribí nada...";
       }
 
+      const PalabrasInput = LimpiarInput.split(" ");
+      let MejorMatch = null;
+      let MejorScore = Infinity;
 
-      // 2 Comparacion palabra por palabra con toleracia a errores tipograficos
+      for (const intent of Interaccion) {
+        for (const kw of intent.palabrasClave) {
+          const cleanKw = arreglarTexto(kw);
 
-    const Palabras = cleanKw.split(" ");
-        if (Palabras.length === 1) {
-          const Punto = Palabras[0];
-          const Aprobado = MaximoPalabrasAprobadas(Punto);
-          for (const word of inputWords) {
-            const Distancia = levenshtein(word, target);
-            if (dist <= allowed && dist < MejorScore) {
+          if (LimpiarInput === cleanKw || LimpiarInput.includes(cleanKw)) {
+            return pickResponse(intent.responses);
+          }
+
+          const Palabras = cleanKw.split(" ");
+          if (Palabras.length === 1) {
+            const Punto = Palabras[0];
+            const Aprobado = MaximoDeErrores(Punto);
+            for (const word of PalabrasInput) {
+              const Distancia = levenshtein(word, Punto);
+              if (Distancia <= Aprobado && Distancia < MejorScore) {
+                MejorScore = Distancia;
+                MejorMatch = intent;
+              }
+            }
+          } else {
+            const FraseAprobada = Math.max(1, MaximoDeErrores(cleanKw.replace(/\s+/g, "")));
+            const dist = levenshtein(LimpiarInput, cleanKw);
+            if (dist <= FraseAprobada && dist < MejorScore) {
               MejorScore = dist;
               MejorMatch = intent;
             }
           }
-        } else {
-
-          // Frase corta: compara contra la oracion completa
-
-      const FraseAprobada = Math.max(1, MaximoPalabrasAprobadas(cleanKw.replace(/\s+/g, "")));
-      const dist = levenshtein(LimpiarInput, cleanKw);
-          if (dist <= FraseAprobada && dist MejorScore) {
-             MejorScore = dist;
-              MejorMatch = intent;
-            }
-          }
+        }
       }
+
+      if (MejorMatch) {
+        return pickResponse(MejorMatch.responses);
+      }
+
+      return pickResponse(noEntiende);
     }
 
-    if (MejorMatch) {
-      return pickResponse(MejorMatch.responses);
+    function pickResponse(list) {
+      const Elegido = list[Math.floor(Math.random() * list.length)];
+      return typeof Elegido === "function" ? Elegido() : Elegido;
     }
 
-    return pickResponse(fallbackResponses);
-  }
+    function appendMessage(text, sender) {
+      const msg = document.createElement("div");
+      const roleClass = sender === "user" ? "Usuario" : "SAM";
+      msg.className = `Mensaje ${roleClass}`;
+      msg.textContent = text;
 
-  function pickResponse(list) {
-    const Elegido = list[Math.floor(Math.random() * list.length)];
-    return typeof Elegido === "function" ? Elegido() : Elegido;
-  }
-
-  function appendMessage(text, sender) {
-    const msg = document.createElement("div");
-    msg.className = `message ${sender}`;
-
-    const Tiempo = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      msg.innerHTML = `${escapeHtml(text)}<span class="meta">${time}</span>`;
-
-    
-    chatMessages.appendChild(msg);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      MensajesChat.appendChild(msg);
+      MensajesChat.scrollTop = MensajesChat.scrollHeight;
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    chatForm.addEventListener("submit", (e) => {
+    UsuarioForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const text = userInput.value.trim();
+      const text = UsuarioEscribir.value.trim();
       if (!text) return;
 
       appendMessage(text, "user");
-      userInput.value = "";
+      UsuarioEscribir.value = "";
 
       const reply = getBotReply(text);
       setTimeout(() => appendMessage(reply, "bot"), 160);
     });
 
-    // Mensaje inicial
     appendMessage("¡Hola! Escríbeme algo (incluso con algún error de tipeo) y veamos si lo reconozco.", "bot");
-
-</script>
+  </script>
 </body>
 </html>
