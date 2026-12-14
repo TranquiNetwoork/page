@@ -295,6 +295,28 @@ const noEntiende = [
     for (const of intents) {
       for (const kw of intent.keywords) {
         const cleanKw = ArreglarText(kw);
+
+        
+// 1 Coincidencia directa de frase o palabra
+      if (LimpiarInput === cleanKw || LimpiarInput.includes(cleanKw)) {
+        return pickResponse(intent.responses);
+      }
+
+
+      // 2 Comparacion palabra por palabra con toleracia a errores tipograficos
+
+    const Palabras = cleanKw.split(" ");
+        if (Palabras.length === 1) {
+          const Punto = Palabras[0];
+          const Aprobado = MaximoPalabrasAprobadas(Punto);
+          for (const word of inputWords) {
+            const Distancia = levenshtein(word, target);
+            if (dist <= allowed && dist < MejorScore) {
+              MejorScore = dist;
+              MejorMatch = intent;
+            }
+          }
+        } else {
                
     
 
