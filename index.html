@@ -274,6 +274,27 @@ const noEntiende = [
     return dp[m][n]
 
   }
+
+  //Maximo de errores permitidos segun la longitud de palabra
+  function MaximoDeErrores(word) {
+    if (word.length <= 2) return 0;
+    if (word.length <= 4) return 1;
+    return 2;
+  }
+
+  function BotEquivocado(rawInput) {
+    const LimpiarInput = ArreglarTexto(rawInput);
+    if (!LimpiarInput) {
+      return "No escribí nada...";
+    }
+
+    const PalabrasInput = LimpiarInput.split(" ");
+    let MejorMatch = null;
+    let MejorScore = Infinity;
+
+    for (const of intents) {
+      for (const kw of intent.keywords) {
+        const cleanKw = ArreglarText(kw);
                
     
 
