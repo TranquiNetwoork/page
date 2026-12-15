@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAM Chatbot</title>
+  <title>Tranqui Netwoork</title>
   <style>
     :root {
       --border: rgba(255, 255, 255, 0.35);
@@ -12,7 +12,12 @@
     body {
       animation-name: colorDeFondo;
       animation-duration: 5s;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      box-sizing: border-box;
       padding: 10px;
       margin: 0;
       font-family: sans-serif;
@@ -22,7 +27,7 @@
       display: block;
       margin: 10px auto;
       width: 10%;
-      height: 10%;
+      height: auto;
       cursor: pointer;
     }
 
@@ -30,18 +35,20 @@
       display: none;
       margin: 10px auto;
       width: 45%;
-      height: 45%;
+      max-width: 360px;
+      height: auto;
+      cursor: pointer;
     }
 
     .ContenedorChat {
       width: 100%;
       max-width: 800px;
-      height: 100%;
+      height: 85vh;
       max-height: 90vh;
       background: #b184fa;
       border: 1px solid var(--border);
       border-radius: 16px;
-      display: flex;
+      display: none;
       flex-direction: column;
       overflow: hidden;
     }
@@ -56,11 +63,13 @@
     }
 
     .Mensaje {
+      display: block;
       max-width: 80%;
       padding: 10px 14px;
       border-radius: 14px;
       font-size: 20px;
       animation: Enviar 0.20s ease-out;
+      word-wrap: break-word;
     }
 
     .Mensaje.SAM {
@@ -129,7 +138,7 @@
   <img class="Casas" onclick="CasaDeSAM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true" alt="Casa de SAM" />
   <img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
 
-  <img class="Sprites" id="SAM" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
+  <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
 
   <div class="ContenedorChat">
     <div id="MensajesChat" class="MensajesChat"></div>
@@ -151,6 +160,13 @@
         entrarEstructura[i].style.display = "none";
       }
       document.getElementById("SAM").style.display = "block";
+    }
+
+    function SAMBot() {
+      document.getElementById("SAM").style.display = "none";
+      document.querySelector(".ContenedorChat").style.display = "flex";
+      MensajesChat.scrollTop = MensajesChat.scrollHeight;
+      UsuarioEscribir.focus();
     }
 
     const opcion = [
