@@ -136,9 +136,10 @@
 </head>
 <body>
   <img class="Casas" onclick="CasaDeSAM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true" alt="Casa de SAM" />
-  <img class="Casas" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
+  <img class="Casas" onclick="CasaDeTIM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
 
   <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
+  <img class="Sprites" id="TIM" onclick="TIMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/TIM%20normal.png?raw=true" alt="SAM" />
 
   <div class="ContenedorChat">
     <div id="MensajesChat" class="MensajesChat"></div>
@@ -162,8 +163,23 @@
       document.getElementById("SAM").style.display = "block";
     }
 
+     function CasaDeTIM() {
+      const entrarEstructura = document.querySelectorAll(".Casas");
+      for (let i = 0; i < entrarEstructura.length; i++) {
+        entrarEstructura[i].style.display = "none";
+      }
+      document.getElementById("TIM").style.display = "block";
+    }
+
     function SAMBot() {
       document.getElementById("SAM").style.display = "none";
+      document.querySelector(".ContenedorChat").style.display = "flex";
+      MensajesChat.scrollTop = MensajesChat.scrollHeight;
+      UsuarioEscribir.focus();
+    }
+
+     function TIMBot() {
+      document.getElementById("TIM").style.display = "none";
       document.querySelector(".ContenedorChat").style.display = "flex";
       MensajesChat.scrollTop = MensajesChat.scrollHeight;
       UsuarioEscribir.focus();
