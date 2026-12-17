@@ -7,6 +7,7 @@
   <style>
     :root {
       --border: rgba(255, 255, 255, 0.35);
+      --border-tim: rgba(0, 0, 0, 0.15);
     }
 
     body {
@@ -31,7 +32,8 @@
       cursor: pointer;
     }
 
-    #SAM {
+    #SAM,
+    #TIM {
       display: none;
       margin: 10px auto;
       width: 45%;
@@ -51,6 +53,11 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    .ContenedorChat.ChatTIM {
+      background: #ffffff;
+      border: 1px solid var(--border-tim);
     }
 
     .MensajesChat {
@@ -79,6 +86,13 @@
       border-bottom-left-radius: 4px;
     }
 
+    .Mensaje.TIM {
+      align-self: flex-start;
+      background-color: #f0f0f0;
+      color: #111111;
+      border-bottom-left-radius: 4px;
+    }
+
     .Mensaje.Usuario {
       align-self: flex-end;
       background-color: white;
@@ -86,11 +100,21 @@
       border-bottom-right-radius: 4px;
     }
 
+    .ContenedorChat.ChatTIM .Mensaje.Usuario {
+      background-color: #e4e4e7;
+      color: #111111;
+    }
+
     .AreaParaEscribir {
       display: flex;
       padding: 14px;
       background: #b184fa;
       gap: 8px;
+    }
+
+    .ContenedorChat.ChatTIM .AreaParaEscribir {
+      background: #ffffff;
+      border-top: 1px solid var(--border-tim);
     }
 
     #UsuarioEscribir {
@@ -104,8 +128,18 @@
       outline: none;
     }
 
+    .ContenedorChat.ChatTIM #UsuarioEscribir {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid var(--border-tim);
+    }
+
     #UsuarioEscribir::placeholder {
       color: rgba(255, 255, 255, 0.75);
+    }
+
+    .ContenedorChat.ChatTIM #UsuarioEscribir::placeholder {
+      color: rgba(0, 0, 0, 0.5);
     }
 
     #BotonEnviar {
@@ -116,6 +150,11 @@
       color: white;
       cursor: pointer;
       transition: opacity 0.15s ease;
+    }
+
+    .ContenedorChat.ChatTIM #BotonEnviar {
+      background: #111111;
+      color: #ffffff;
     }
 
     #BotonEnviar:hover {
@@ -139,7 +178,7 @@
   <img class="Casas" onclick="CasaDeTIM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
 
   <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
-  <img class="Sprites" id="TIM" onclick="TIMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/TIM%20normal.png?raw=true" alt="SAM" />
+  <img class="Sprites" id="TIM" onclick="TIMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/TIM%20normal.png?raw=true" alt="TIM" />
 
   <div class="ContenedorChat">
     <div id="MensajesChat" class="MensajesChat"></div>
@@ -155,6 +194,8 @@
   </div>
 
   <script>
+    let botActivo = "SAM";
+
     function CasaDeSAM() {
       const entrarEstructura = document.querySelectorAll(".Casas");
       for (let i = 0; i < entrarEstructura.length; i++) {
@@ -163,7 +204,7 @@
       document.getElementById("SAM").style.display = "block";
     }
 
-     function CasaDeTIM() {
+    function CasaDeTIM() {
       const entrarEstructura = document.querySelectorAll(".Casas");
       for (let i = 0; i < entrarEstructura.length; i++) {
         entrarEstructura[i].style.display = "none";
@@ -172,15 +213,25 @@
     }
 
     function SAMBot() {
+      botActivo = "SAM";
       document.getElementById("SAM").style.display = "none";
-      document.querySelector(".ContenedorChat").style.display = "flex";
+      const chat = document.querySelector(".ContenedorChat");
+      chat.classList.remove("ChatTIM");
+      chat.style.display = "flex";
+      MensajesChat.innerHTML = "";
+      appendMessage("¡Hola! Escríbeme algo (incluso con algún error de tipeo) y veamos si lo reconozco.", "bot");
       MensajesChat.scrollTop = MensajesChat.scrollHeight;
       UsuarioEscribir.focus();
     }
 
-     function TIMBot() {
+    function TIMBot() {
+      botActivo = "TIM";
       document.getElementById("TIM").style.display = "none";
-      document.querySelector(".ContenedorChat").style.display = "flex";
+      const chat = document.querySelector(".ContenedorChat");
+      chat.classList.add("ChatTIM");
+      chat.style.display = "flex";
+      MensajesChat.innerHTML = "";
+      appendMessage("¡Hola! Soy TIM. Escríbeme algo y charlamos.", "bot");
       MensajesChat.scrollTop = MensajesChat.scrollHeight;
       UsuarioEscribir.focus();
     }
@@ -227,7 +278,7 @@
     const UsuarioForm = document.getElementById("UsuarioForm");
     const UsuarioEscribir = document.getElementById("UsuarioEscribir");
 
-    const Interaccion = [
+    const InteraccionSAM = [
       {
         nombre: "saludo",
         palabrasClave: ["hola", "buenas", "hey", "saludos", "que tal", "como estas", "holi"],
@@ -246,9 +297,33 @@
       }
     ];
 
-    const noEntiende = [
+    const noEntiendeSAM = [
       "No entiendo lo que dices",
       "No puedo entenderlo"
+    ];
+
+    const InteraccionTIM = [
+      {
+        nombre: "saludo",
+        palabrasClave: ["hola", "buenas", "hey", "saludos", "que tal", "como estas", "holi"],
+        responses: [
+          "¡Qué tal! Soy TIM, bienvenido por acá. ¿De qué te gustaría hablar?",
+          "¡Hola! Aquí anda TIM, listo para conversar."
+        ]
+      },
+      {
+        nombre: "despedida",
+        palabrasClave: ["adios"],
+        responses: [
+          "Nos vemos luego, cuídate.",
+          "¡Adiós! Aquí estaré si vuelves."
+        ]
+      }
+    ];
+
+    const noEntiendeTIM = [
+      "Hmm, no logré captar eso.",
+      "No estoy seguro de qué quieres decir con eso."
     ];
 
     function arreglarTexto(text) {
@@ -294,11 +369,14 @@
         return "No escribí nada...";
       }
 
+      const interacciones = botActivo === "TIM" ? InteraccionTIM : InteraccionSAM;
+      const fallback = botActivo === "TIM" ? noEntiendeTIM : noEntiendeSAM;
+
       const PalabrasInput = LimpiarInput.split(" ");
       let MejorMatch = null;
       let MejorScore = Infinity;
 
-      for (const intent of Interaccion) {
+      for (const intent of interacciones) {
         for (const kw of intent.palabrasClave) {
           const cleanKw = arreglarTexto(kw);
 
@@ -332,7 +410,7 @@
         return pickResponse(MejorMatch.responses);
       }
 
-      return pickResponse(noEntiende);
+      return pickResponse(fallback);
     }
 
     function pickResponse(list) {
@@ -342,7 +420,7 @@
 
     function appendMessage(text, sender) {
       const msg = document.createElement("div");
-      const roleClass = sender === "user" ? "Usuario" : "SAM";
+      const roleClass = sender === "user" ? "Usuario" : botActivo;
       msg.className = `Mensaje ${roleClass}`;
       msg.textContent = text;
 
@@ -361,8 +439,8 @@
       const reply = getBotReply(text);
       setTimeout(() => appendMessage(reply, "bot"), 160);
     });
-
-    appendMessage("¡Hola! Escríbeme algo (incluso con algún error de tipeo) y veamos si lo reconozco.", "bot");
   </script>
 </body>
+
+  
 </html>
