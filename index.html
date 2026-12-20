@@ -31,28 +31,33 @@
       width: 10%;
       height: auto;
       cursor: pointer;
+      transition: 0.25s;
     }
+    
+     .Casas:hover {
+     width: 12%;
+     }
 
     .Estructuras {
-      display: block;
-  
+        display: block;
+      margin: 10px auto;
+      width: 10%;
       height: auto;
       cursor: pointer;
+      transition: 0.25s;
+    }
+    
+    .Estructuras:hover {
+     width: 12%;
     }
     
     #Laboratorio {
       margin: 10px auto;
-      width: 10%;
       }
     
-    #Escuela {
-       margin: 10px auto;
-      width: 45%;
-      }
       
       #Cine {
          margin: 10px auto;
-      width: 10%;
       }
 
     #SAM,
@@ -201,7 +206,6 @@
   <img class="Casas" onclick="CasaDeTIM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
 
   <img class="Estructuras" id="Laboratorio" onclick="Laboratorio()" src="https://github.com/TranquiNetwoork/page/blob/main/Laboratorio%20V1.PNG?raw=true" />
-  <img class="Estructuras" id="Escuela" onclick="Escuela()" src="https://github.com/TranquiNetwoork/page/blob/main/Escuela%20comprimido.png?raw=true" />
   <img class="Estructuras" id="Cine" onclick="Cine()" src="https://github.com/TranquiNetwoork/page/blob/main/Cine%20Mejorado%20Comprimido.webp?raw=true" />
 
   <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
@@ -224,7 +228,7 @@
     let botActivo = "SAM";
 
     function CasaDeSAM() {
-      const entrarEstructura = document.querySelectorAll(".Casas");
+      const entrarEstructura = document.querySelectorAll(".Casas, .Estructuras");
       for (let i = 0; i < entrarEstructura.length; i++) {
         entrarEstructura[i].style.display = "none";
       }
@@ -232,7 +236,7 @@
     }
 
     function CasaDeTIM() {
-      const entrarEstructura = document.querySelectorAll(".Casas");
+      const entrarEstructura = document.querySelectorAll(".Casas, .Estructuras");
       for (let i = 0; i < entrarEstructura.length; i++) {
         entrarEstructura[i].style.display = "none";
       }
@@ -471,4 +475,3 @@
 
   
 </html>
-
