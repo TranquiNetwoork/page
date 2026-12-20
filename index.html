@@ -34,6 +34,7 @@
       transition: 0.25s;
     }
     
+    
      .Casas:hover {
      width: 12%;
      }
@@ -179,6 +180,11 @@
       cursor: pointer;
       transition: opacity 0.15s ease;
     }
+    
+     #Cerrar {
+    bottom: 0%;
+    right: 0%;
+    }
 
     .ContenedorChat.ChatTIM #BotonEnviar {
       background: #74751b;
@@ -188,6 +194,8 @@
     #BotonEnviar:hover {
       opacity: 0.9;
     }
+    
+    
 
     @keyframes Enviar {
       from {
@@ -211,7 +219,10 @@
   <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
   <img class="Sprites" id="TIM" onclick="TIMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/TIM%20normal.png?raw=true" alt="TIM" />
 
+
   <div class="ContenedorChat">
+  <button id="Cerrar">X</button>
+
     <div id="MensajesChat" class="MensajesChat"></div>
 
     <form id="UsuarioForm" class="AreaParaEscribir">
@@ -222,6 +233,7 @@
       />
       <button id="BotonEnviar" type="submit">Enviar</button>
     </form>
+    
   </div>
 
   <script>
