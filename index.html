@@ -181,8 +181,19 @@
       transition: opacity 0.15s ease;
     }
     
-     #Cerrar {
-  width: 20%;
+     .CerrarChatBotones {
+  width: 10%;
+    }
+    
+    #SAMCerrarChat {
+    padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #6c35de;
+      color: white;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+
     }
 
     .ContenedorChat.ChatTIM #BotonEnviar {
@@ -217,10 +228,11 @@
 
   <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
   <img class="Sprites" id="TIM" onclick="TIMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/TIM%20normal.png?raw=true" alt="TIM" />
+ 
 
 
   <div class="ContenedorChat">
-  <button id="Cerrar">X</button>
+  <button id="SAMCerrarChat" class="CerrarChatBotones" onclick="QuitarSAMBot()">X</button>
 
     <div id="MensajesChat" class="MensajesChat"></div>
 
@@ -264,6 +276,15 @@
       appendMessage("¡Hola! Escríbeme algo (incluso con algún error de tipeo) y veamos si lo reconozco.", "bot");
       MensajesChat.scrollTop = MensajesChat.scrollHeight;
       UsuarioEscribir.focus();
+    }
+    
+     function QuitarSAMBot() {
+      botActivo = "SAM";
+      document.getElementById("SAM").style.display = "block";
+      const chat = document.querySelector(".ContenedorChat");
+      chat.classList.remove("ChatTIM");
+      chat.style.display = "none";
+
     }
 
     function TIMBot() {
@@ -486,3 +507,4 @@
 
   
 </html>
+
