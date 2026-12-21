@@ -52,6 +52,7 @@
       cursor: pointer;
       transition: 0.25s;
     }
+   
     
     
      .Casas:hover {
@@ -78,6 +79,17 @@
       
       #Cine {
          margin: 10px auto;
+      }
+      
+      #CasaDeSAM {
+      position: fixed;
+      z-index: -100000;
+      top: 0;
+      left: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      background-color: black;
       }
 
     #SAM,
@@ -275,12 +287,9 @@
 
 
   <img class="Casas" onclick="CasaDeSAM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true" alt="Casa de SAM" />
+ 
   
-  
-  
-  
-  <img class="Casas" onclick="CasaDeTIM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
-  
+  <img class="Casas" onclick="CasaDeTIM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />  
   
 
   <img class="Estructuras" id="Laboratorio" onclick="Laboratorio()" src="https://github.com/TranquiNetwoork/page/blob/main/Laboratorio%20V1.PNG?raw=true" />
@@ -288,6 +297,7 @@
 
   <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
   <img class="Sprites" id="TIM" onclick="TIMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/TIM%20normal.png?raw=true" alt="TIM" />
+ 
  
  
 
@@ -311,6 +321,9 @@
     </form>
     
   </div>
+  
+  <div id="CasaDeSAM"></div>
+
   
     </div>
     
@@ -341,6 +354,9 @@ function MostrarPagina() {
         entrarEstructura[i].style.display = "none";
       }
       document.getElementById("SAM").style.display = "block";
+            document.getElementById("CasaDeSAM").style.display = "block";
+
+
     }
 
     function CasaDeTIM() {
