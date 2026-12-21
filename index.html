@@ -24,6 +24,25 @@
       margin: 0;
       font-family: sans-serif;
     }
+    
+    #Cargador {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  margin: -76px 0 0 -76px;
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+#PaginaPrincipal {
+  display: none;
+}
 
     .Casas {
       display: block;
@@ -223,6 +242,17 @@
     }
     
     
+    @-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+    
 
     @keyframes Enviar {
       from {
@@ -236,9 +266,22 @@
     }
   </style>
 </head>
-<body>
+
+<body onload="Cargar()">
+
+<div id="Cargador"></div>
+
+<div style="display:none;" id="PaginaPrincipal">
+
+
   <img class="Casas" onclick="CasaDeSAM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20SAM%20V2.jpg?raw=true" alt="Casa de SAM" />
+  
+  
+  
+  
   <img class="Casas" onclick="CasaDeTIM()" src="https://github.com/TranquiNetwoork/page/blob/main/Casa%20de%20TIM%20V1.png?raw=true" alt="Casa de TIM" />
+  
+  
 
   <img class="Estructuras" id="Laboratorio" onclick="Laboratorio()" src="https://github.com/TranquiNetwoork/page/blob/main/Laboratorio%20V1.PNG?raw=true" />
   <img class="Estructuras" id="Cine" onclick="Cine()" src="https://github.com/TranquiNetwoork/page/blob/main/Cine%20Mejorado%20Comprimido.webp?raw=true" />
@@ -246,11 +289,13 @@
   <img class="Sprites" id="SAM" onclick="SAMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/1.%20SAM%20normal.png?raw=true" alt="SAM" />
   <img class="Sprites" id="TIM" onclick="TIMBot()" src="https://github.com/TranquiNetwoork/page/blob/main/TIM%20normal.png?raw=true" alt="TIM" />
  
+ 
 
 
 <button id="SAMCerrarChat" class="CerrarChatBotones" onclick="QuitarSAMBot()">X</button>
    <button id="TIMCerrarChat" class="CerrarChatBotones" onclick="QuitarTIMBot()">X</button>
   <div class="ContenedorChat">
+ 
  
 
 
@@ -266,6 +311,26 @@
     </form>
     
   </div>
+  
+    </div>
+    
+
+
+  
+<script>
+
+var Tiempo;
+
+function Cargar() {
+  Tiempo = setTimeout(MostrarPagina, 1000);
+}
+
+function MostrarPagina() {
+  document.getElementById("Cargador").style.display = "none";
+  document.getElementById("PaginaPrincipal").style.display = "block";
+}
+
+</script>
 
   <script>
     let botActivo = "SAM";
