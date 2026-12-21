@@ -188,6 +188,7 @@
     #SAMCerrarChat {
     padding: 11px 18px;
       border-radius: 10px;
+            display: none;
       border: none;
       background: #6c35de;
       color: white;
@@ -196,10 +197,18 @@
 
     }
     
-    .ContenedorChat.ChatTIM #SAMCerrarChat {
+    #TIMCerrarChat {
+    padding: 11px 18px;
+      border-radius: 10px;
+      display: none;
+      border: none;
       background: #74751b;
       color: #ffffff;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+
     }
+    
 
     .ContenedorChat.ChatTIM #BotonEnviar {
       background: #74751b;
@@ -236,8 +245,11 @@
  
 
 
+<button id="SAMCerrarChat" class="CerrarChatBotones" onclick="QuitarSAMBot()">X</button>
+   <button id="TIMCerrarChat" class="CerrarChatBotones" onclick="QuitarTIMBot()">X</button>
   <div class="ContenedorChat">
-  <button id="SAMCerrarChat" class="CerrarChatBotones" onclick="QuitarSAMBot()">X</button>
+ 
+
 
     <div id="MensajesChat" class="MensajesChat"></div>
 
@@ -270,10 +282,12 @@
       }
       document.getElementById("TIM").style.display = "block";
     }
+    
 
     function SAMBot() {
       botActivo = "SAM";
       document.getElementById("SAM").style.display = "none";
+            document.getElementById("SAMCerrarChat").style.display = "block";
       const chat = document.querySelector(".ContenedorChat");
       chat.classList.remove("ChatTIM");
       chat.style.display = "flex";
@@ -284,8 +298,24 @@
     }
     
      function QuitarSAMBot() {
+     
       botActivo = "SAM";
+            document.getElementById("SAMCerrarChat").style.display = "none";
+
       document.getElementById("SAM").style.display = "block";
+      const chat = document.querySelector(".ContenedorChat");
+      chat.classList.remove("ChatTIM");
+      chat.style.display = "none";
+
+
+    }
+    
+    
+     function QuitarTIMBot() {
+      botActivo = "TIM";
+                  document.getElementById("TIMCerrarChat").style.display = "none";
+
+      document.getElementById("TIM").style.display = "block";
       const chat = document.querySelector(".ContenedorChat");
       chat.classList.remove("ChatTIM");
       chat.style.display = "none";
@@ -294,6 +324,8 @@
 
     function TIMBot() {
       botActivo = "TIM";
+      document.getElementById("TIMCerrarChat").style.display = "block";
+
       document.getElementById("TIM").style.display = "none";
       const chat = document.querySelector(".ContenedorChat");
       chat.classList.add("ChatTIM");
